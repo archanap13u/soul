@@ -1,0 +1,3142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorial Platform - Honor Their Memory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #f59e0b;
+            --pink: #e97a9e;
+            --light-pink: #f5b8cc;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Header Styles */
+        header {
+background: linear-gradient(
+    135deg,
+    white 0%,        /* Start: pure white */
+    white 40%,       /* White fades until 40% */
+    var(--pink) 60%, /* Pink starts at 60% */
+    var(--primary) 100% /* Ends with primary */
+  );            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--pink);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--pink);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--pink), var(--primary));
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--pink);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 6rem 0 4rem;
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--light-pink);
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: var(--pink);
+            border-bottom-color: var(--pink);
+        }
+
+        .memorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .memorial-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .memorial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .memorial-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--light-pink), var(--primary));
+        }
+
+        .memorial-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .memorial-content {
+            padding: 1.5rem;
+        }
+
+        .memorial-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .memorial-dates {
+            color:black;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .memorial-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s;
+        }
+
+        .modal-content.large {
+            max-width: 800px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--light);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--pink);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Memorial Creation Form */
+        .form-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--light-pink);
+            z-index: -1;
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light);
+            color: var(--gray);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .step.active .step-number {
+            background: var(--pink);
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background: var(--primary);
+            color: white;
+        }
+
+        .form-step-content {
+            display: none;
+        }
+
+        .form-step-content.active {
+            display: block;
+        }
+
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        /* Memorial View */
+        .memorial-view {
+            display: none;
+            padding: 6rem 0 4rem;
+        }
+
+        .memorial-view.active {
+            display: block;
+        }
+
+        .memorial-hero {
+            position: relative;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .memorial-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(233, 122, 158, 0.85), rgba(245, 158, 11, 0.85));
+            border-radius: 12px;
+        }
+
+        .memorial-hero > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .memorial-profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid gold;
+            margin: 0 auto 1rem;
+            object-fit: cover;
+            background: white;
+            display: block;
+        }
+
+        .memorial-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hug-counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+        }
+
+        .memorial-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--light-pink);
+            overflow-x: auto;
+        }
+
+        .memorial-tab-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .memorial-tab-content.active {
+            display: block;
+        }
+
+        /* Family Tree */
+        .family-tree {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .family-member {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .family-member i {
+            font-size: 2rem;
+            color: var(--pink);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--light-pink);
+        }
+
+        .timeline-event {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-event::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--pink);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--pink);
+        }
+
+        .timeline-date {
+            color: var(--pink);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: auto;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--light);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .gallery-item p {
+            margin-top: 0.5rem;
+            padding: 0 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Video Section Styles */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-item {
+            background: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 1rem;
+        }
+
+        .video-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .video-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Guest Book */
+        .guest-book-entry {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .entry-author {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .entry-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            padding: 6rem 0 4rem;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--pink);
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--light-pink);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--pink);
+            background: var(--light);
+        }
+
+        .file-upload i {
+            font-size: 3rem;
+            color: var(--pink);
+            margin-bottom: 1rem;
+        }
+
+        .file-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .preview-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-remove {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Pricing Cards */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 2px solid var(--light);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pricing-card:hover,
+        .pricing-card.selected {
+            border-color: var(--pink);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .pricing-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--pink);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            color: var(--gray);
+        }
+
+        .pricing-features li i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .payment-method {
+            padding: 1rem;
+            border: 2px solid var(--light);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover,
+        .payment-method.selected {
+            border-color: var(--pink);
+            background: var(--light);
+        }
+
+        .payment-method i {
+            font-size: 2rem;
+            color: var(--pink);
+            margin-bottom: 0.5rem;
+        }
+
+        /* QR Code Modal */
+        .qr-container {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        #qrcode {
+            display: inline-block;
+            margin: 2rem 0;
+        }
+
+        .qr-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                gap: 0.5rem;
+                font-size: 0.85rem;
+            }
+
+            .memorial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .form-steps {
+                font-size: 0.7rem;
+            }
+
+            .step-number {
+                width: 30px;
+                height: 30px;
+                font-size: 0.85rem;
+            }
+
+            .step {
+                font-size: 0.75rem;
+            }
+
+            .how-it-works-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-showcase-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-preview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-preview-card.featured {
+                transform: scale(1);
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+
+            .btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            nav ul {
+                gap: 0.3rem;
+            }
+
+            .btn-small {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.75rem;
+            }
+
+            .memorial-actions {
+                flex-direction: column;
+            }
+
+            .memorial-actions .btn {
+                width: 100%;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .dynamic-field {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: var(--pink);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-more-btn {
+            margin-top: 1rem;
+        }
+
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed !important;
+            pointer-events: none;
+        }
+
+        .btn-disabled-clickable {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .qr-admin-message {
+            background: var(--light-pink);
+            color: var(--dark);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* How It Works Section */
+        .how-it-works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .how-it-works-step {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink), var(--primary));
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .how-it-works-step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .how-it-works-step p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Features Showcase Section */
+        .features-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-showcase-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: left;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-showcase-card i {
+            font-size: 2.5rem;
+            color: var(--pink);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-showcase-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        .feature-showcase-card p {
+            color: var(--gray);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-stars {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .testimonial-quote {
+            color: var(--dark);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author strong {
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        /* Pricing Preview Section */
+        .pricing-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-preview-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 2px solid var(--light);
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pricing-preview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-preview-card.featured {
+            border-color: var(--pink);
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--pink);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .pricing-preview-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .pricing-preview-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--pink);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-preview-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--gray);
+        }
+
+        .pricing-preview-features {
+            list-style: none;
+            text-align: left;
+            margin-top: 1.5rem;
+        }
+
+        .pricing-preview-features li {
+            padding: 0.5rem 0;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .pricing-preview-features li i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--dark);
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: var(--light);
+        }
+
+        .faq-question i {
+            color: var(--pink);
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--gray);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+
+
+
+
+        
+        
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <div class="header-content">
+                <div class="log">
+                    <span><img src="images/logo.png" alt="Logo" class="" style="width: 180px;height: 80px;"></span>
+                    
+                </div>
+
+                <nav>
+                    <ul id="mainNav">
+                        <li><a href="#" onclick="showSection('home')">Home</a></li>
+                        <li><a href="#" onclick="showSection('features')">Features</a></li>
+                        <li id="navDashboard" class="hidden"><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+                        <li id="navAdmin" class="hidden"><a href="#" onclick="showSection('admin')">Admin</a></li>
+                        <li id="navLogin"><a href="#" onclick="openModal('loginModal')" class="btn btn-outline">Login</a></li>
+                        <li id="navSignup"><a href="#" onclick="openModal('signupModal')" class="btn btn-primary">Sign Up</a></li>
+                        <li id="navLogout" class="hidden"><a href="#" onclick="logout()" class="btn btn-outline">Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="homeSection">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container">
+                <h1>Celebrate a Life, Preserve a Legacy</h1>
+                <p>Create a beautiful, lasting tribute for your loved ones. Share memories, stories, and photos with family and friends.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
+                    <button class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;" onclick="openModal('signupModal')">Create Memorial</button>
+                    <button class="btn btn-outline" style="padding: 1rem 2rem; font-size: 1.1rem;" onclick="viewMemorial(1)">View Sample Memorial</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why Choose Us Section -->
+        <div style="padding: 4rem 0; background: white;">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: var(--dark);">Why Choose Our Memorial Platform</h2>
+                <p style="text-align: center; color: var(--gray); margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto;">We make it simple to create beautiful, lasting tributes that honor your loved ones and bring families together.</p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-palette"></i>
+                        <h3>Beautiful Design</h3>
+                        <p>Professional, elegant memorial pages that celebrate your loved one's unique story. Choose from stunning templates designed with care and compassion.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mouse-pointer"></i>
+                        <h3>Easy to Create</h3>
+                        <p>Simple step-by-step process - no technical skills needed. Our intuitive interface guides you through creating a meaningful tribute in minutes.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-share-alt"></i>
+                        <h3>Share Instantly</h3>
+                        <p>Generate QR codes and share with one link. Perfect for memorial services, family gatherings, or sending to friends around the world.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-comments"></i>
+                        <h3>Guest Interaction</h3>
+                        <p>Invite friends and family to leave condolences, share memories, and express their love. Build a lasting collection of heartfelt tributes.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-infinity"></i>
+                        <h3>Permanent Home</h3>
+                        <p>Your memorial lives forever on our platform. Secure, reliable hosting ensures your tribute remains accessible for generations to come.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works Section -->
+        <div style="padding: 4rem 0; background: var(--light);">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: var(--dark);">How It Works</h2>
+                <p style="text-align: center; color: var(--gray); margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto;">Creating a meaningful memorial is simple. Follow these easy steps to honor your loved one.</p>
+                <div class="how-it-works-grid">
+                    <div class="how-it-works-step">
+                        <div class="step-icon">1</div>
+                        <h3>Sign Up &amp; Create Profile</h3>
+                        <p>Create your free account in seconds. No credit card required to get started.</p>
+                    </div>
+                    <div class="how-it-works-step">
+                        <div class="step-icon">2</div>
+                        <h3>Add Memorial Details</h3>
+                        <p>Fill in details about your loved one with photos, stories, achievements, and life events.</p>
+                    </div>
+                    <div class="how-it-works-step">
+                        <div class="step-icon">3</div>
+                        <h3>Personalize &amp; Customize</h3>
+                        <p>Add family information, create a timeline, build a family tree, and upload photos.</p>
+                    </div>
+                    <div class="how-it-works-step">
+                        <div class="step-icon">4</div>
+                        <h3>Generate QR Code</h3>
+                        <p>Create a shareable QR code and link to easily share with family and friends.</p>
+                    </div>
+                    <div class="how-it-works-step">
+                        <div class="step-icon">5</div>
+                        <h3>Receive Condolences</h3>
+                        <p>Watch as friends and family add memories, messages, and love to the guest book.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Showcase Section -->
+        <div style="padding: 4rem 0; background: white;">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: var(--dark);">Powerful Features</h2>
+                <p style="text-align: center; color: var(--gray); margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto;">Everything you need to create a comprehensive, beautiful memorial.</p>
+                <div class="features-showcase-grid">
+                    <div class="feature-showcase-card">
+                        <i class="fas fa-heart"></i>
+                        <h3>Beautiful Memorials</h3>
+                        <p>Create stunning, personalized tributes with photos, stories, and family trees. Our professional templates ensure your memorial looks polished and elegant.</p>
+                    </div>
+                    <div class="feature-showcase-card">
+                        <i class="fas fa-qrcode"></i>
+                        <h3>Easy Sharing</h3>
+                        <p>Generate QR codes and share memorials instantly with one link. Perfect for funeral services, memorial cards, and family announcements.</p>
+                    </div>
+                    <div class="feature-showcase-card">
+                        <i class="fas fa-book-open"></i>
+                        <h3>Guest Book</h3>
+                        <p>Allow friends and family to leave condolences, memories, and support messages. Build a lasting digital collection of tributes and shared stories.</p>
+                    </div>
+                    <div class="feature-showcase-card">
+                        <i class="fas fa-images"></i>
+                        <h3>Photo Gallery</h3>
+                        <p>Preserve precious moments with unlimited photo uploads and organization. Create a comprehensive visual story spanning decades of memories.</p>
+                    </div>
+                    <div class="feature-showcase-card">
+                        <i class="fas fa-sitemap"></i>
+                        <h3>Family Tree</h3>
+                        <p>Document family connections and relationships for generations. Show how your loved one connected to their family and community.</p>
+                    </div>
+                    <div class="feature-showcase-card">
+                        <i class="fas fa-timeline"></i>
+                        <h3>Life Timeline</h3>
+                        <p>Chronicle important moments and milestones chronologically. From birth through retirement, capture the complete arc of a life well lived.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials Section -->
+        <div style="padding: 4rem 0; background: var(--light);">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: var(--dark);">What Families Say</h2>
+                <p style="text-align: center; color: var(--gray); margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto;">Join thousands of families who have created meaningful memorials.</p>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-quote">"This platform helped our family preserve my mother's memory beautifully. Friends and family continue to visit and share memories. Highly recommend!"</p>
+                        <div class="testimonial-author">
+                            <strong>Jennifer M.</strong>
+                            <div style="color: var(--gray); font-size: 0.9rem;">Family Member</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-quote">"I was amazed at how easy it was to create a memorial and share it. The QR code feature was perfect for the funeral service. Many people told us it was the most touching tribute they'd ever seen."</p>
+                        <div class="testimonial-author">
+                            <strong>Robert T.</strong>
+                            <div style="color: var(--gray); font-size: 0.9rem;">Son</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-quote">"Grandmother's memorial has become a gathering place for our family. Even relatives overseas can visit and add their memories. It's like having her with us always."</p>
+                        <div class="testimonial-author">
+                            <strong>Sofia L.</strong>
+                            <div style="color: var(--gray); font-size: 0.9rem;">Granddaughter</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-quote">"Years later, we still visit Dad's memorial to see the memories people have shared. It's such a meaningful way to keep his spirit alive. Thank you for this wonderful service."</p>
+                        <div class="testimonial-author">
+                            <strong>Michael K.</strong>
+                            <div style="color: var(--gray); font-size: 0.9rem;">Son</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing Section -->
+        <div style="padding: 4rem 0; background: white;">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: var(--dark);">Simple, Transparent Pricing</h2>
+                <p style="text-align: center; color: var(--gray); margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto;">One complete package with all features included. No hidden fees, no tiers.</p>
+                <div style="max-width: 500px; margin: 0 auto;">
+                    <div class="pricing-preview-card featured">
+                        <div class="popular-badge">All Features Included</div>
+                        <h3>Complete Memorial Package</h3>
+                        <div class="pricing-preview-price">₹1,999<span>/one-time</span></div>
+                        <p style="color: var(--gray); margin-bottom: 1.5rem;">Everything you need to create a lasting tribute</p>
+                        <ul class="pricing-preview-features">
+                            <li><i class="fas fa-check"></i> YouTube Video Embedding</li>
+                            <li><i class="fas fa-check"></i> Profile &amp; Cover Pictures</li>
+                            <li><i class="fas fa-check"></i> Complete Guest Book</li>
+                            <li><i class="fas fa-check"></i> Family Tree Documentation</li>
+                            <li><i class="fas fa-check"></i> Life Timeline &amp; Events</li>
+                            <li><i class="fas fa-check"></i> Premium Design Templates</li>
+                            <li><i class="fas fa-check"></i> Permanent Memorial Page</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                        </ul>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.1rem;" onclick="openModal('signupModal')">Create Memorial Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div style="padding: 4rem 0; background: var(--light);">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: var(--dark);">Frequently Asked Questions</h2>
+                <p style="text-align: center; color: var(--gray); margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto;">Find answers to common questions about our memorial platform.</p>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>What can I include in a memorial?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can include the person's full name, birth and death dates, biographical information, photos, videos, family members, life events and milestones, achievements, and personal website links. Premium tiers allow unlimited content and advanced customization options.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Is my memorial permanent?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! Your memorial remains on our platform indefinitely. As long as you maintain an active account, the memorial will be preserved and accessible to anyone you share it with. We use secure, reliable hosting to ensure your tribute lasts for generations.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>How do I share the memorial?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Admins can generate unique QR codes that link directly to the memorial. You can print the QR code, email it, or display it at memorial services. Anyone who scans it gets instant access to the memorial page. You can also share the direct web link via email, text, or social media.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Can people add memories after it's published?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Absolutely! Visitors can sign the digital guest book to leave condolences, memories, and tributes anytime. It's a living memorial that grows with shared stories. All guest book entries are preserved permanently and visible to everyone who visits the memorial.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>What happens if I don't renew my subscription?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Your memorial stays accessible but certain premium features may be limited. We recommend keeping your subscription active to maintain all features and ensure your memorial gets priority support. The free Basic plan always remains available with core features.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Can I edit a memorial after publishing?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! As the creator, you can edit any part of the memorial anytime. Update photos, add new memories, correct information, or add new life events. Changes appear immediately and all visitors will see the updated version.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final CTA Section -->
+        <div style="padding: 4rem 0; background: linear-gradient(135deg, var(--pink), var(--primary)); color: white; text-align: center;">
+            <div class="container">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: white;">Ready to Create a Lasting Tribute?</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.95; max-width: 700px; margin-left: auto; margin-right: auto;">Honor your loved one's memory with a beautiful memorial that brings family and friends together.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn" style="background: white; color: var(--pink); padding: 1rem 2rem; font-size: 1.1rem;" onclick="openModal('signupModal')">Create Your First Memorial</button>
+                    <button class="btn btn-outline" style="padding: 1rem 2rem; font-size: 1.1rem;" onclick="viewMemorial(1)">Browse Sample Memorial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboardSection" class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>My Dashboard</h1>
+                <button class="btn btn-primary" onclick="openModal('createMemorialModal')"><i class="fas fa-plus"></i> Create New Memorial</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('memorials')">My Memorials</button>
+                <button class="tab" onclick="switchTab('drafts')">Drafts</button>
+                <button class="tab" onclick="switchTab('settings')">Settings</button>
+            </div>
+
+            <div id="memorialsTab" class="tab-content">
+                <div class="memorial-grid" id="memorialGrid"></div>
+            </div>
+
+            <div id="draftsTab" class="tab-content hidden">
+                <p>No drafts available.</p>
+            </div>
+
+            <div id="settingsTab" class="tab-content hidden">
+                <div style="background: white; padding: 2rem; border-radius: 12px;">
+                    <h2>Account Settings</h2>
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="settingsName" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="settingsEmail" class="form-control">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memorial View Section -->
+    <section id="memorialViewSection" class="memorial-view">
+        <div class="container">
+            <div class="memorial-hero" id="memorialHero"></div>
+            <div class="memorial-tabs">
+                <button class="memorial-tab tab active" onclick="switchMemorialTab('about')">Memory of</button>
+                <button class="memorial-tab tab" onclick="switchMemorialTab('family')">Family</button>
+                <button class="memorial-tab tab" onclick="switchMemorialTab('timeline')">Life Journey</button>
+                <button class="memorial-tab tab" onclick="switchMemorialTab('stories')">Stories</button>
+                <button class="memorial-tab tab" onclick="switchMemorialTab('guestbook')">Tributes</button>
+            </div>
+            <div id="aboutTab" class="memorial-tab-content active"></div>
+            <div id="familyTab" class="memorial-tab-content"></div>
+            <div id="timelineTab" class="memorial-tab-content"></div>
+            <div id="storiesTab" class="memorial-tab-content"></div>
+            <div id="guestbookTab" class="memorial-tab-content"></div>
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="adminSection" class="admin-panel">
+        <div class="container">
+            <h1>Admin Panel</h1>
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-value" id="totalUsers">0</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-heart"></i>
+                    <div class="stat-value" id="totalMemorials">0</div>
+                    <div class="stat-label">Total Memorials</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-book"></i>
+                    <div class="stat-value" id="totalGuestBooks">0</div>
+                    <div class="stat-label">Guest Book Entries</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-qrcode"></i>
+                    <div class="stat-value" id="totalQRs">0</div>
+                    <div class="stat-label">QR Codes Generated</div>
+                </div>
+            </div>
+            <h2>All Memorials</h2>
+            <div class="memorial-grid" id="adminMemorialGrid"></div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            <h2>Login</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('signupModal')">&times;</button>
+            <h2>Sign Up</h2>
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="createMemorialModal" class="modal">
+        <div class="modal-content large">
+            <button class="modal-close" onclick="closeModal('createMemorialModal')">&times;</button>
+            <h2>Create Memorial</h2>
+            <form id="memorialForm" onsubmit="submitMemorial(); return false;">
+                <div class="form-steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span>Basic Info</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span>Biography</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <span>Media</span>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <span>Family & Events</span>
+                    </div>
+                    <div class="step" data-step="5">
+                        <div class="step-number">5</div>
+                        <span>Review & Pay</span>
+                    </div>
+                </div>
+
+                <div class="form-step-content active" data-step="1">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Birth Date *</label>
+                        <input type="date" id="birthDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Death Date *</label>
+                        <input type="date" id="deathDate" required>
+                    </div>
+                </div>
+
+                <div class="form-step-content" data-step="2">
+                    <div class="form-group">
+                        <label>Biography</label>
+                        <textarea id="biography" placeholder="Tell us about their life..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Life Summary</label>
+                        <textarea id="lifeSummary" placeholder="A short summary..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Achievements</label>
+                        <input type="text" id="achievements" placeholder="e.g., Awards, accomplishments">
+                    </div>
+                    <div class="form-group">
+                        <label>Profession</label>
+                        <input type="text" id="profession">
+                    </div>
+                    <div class="form-group">
+                        <label>Website</label>
+                        <input type="url" id="website" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="form-step-content" data-step="3">..
+                   <div class="form-group">
+    <label>Gallery Photos</label>
+    <div class="file-upload" onclick="document.getElementById('galleryPhotos').click()">
+        <i class="fas fa-images"></i>
+        <p>Click to upload multiple photos</p>
+        <small>Upload memories and moments</small>
+    </div>
+    <input type="file" id="galleryPhotos" accept="image/*" multiple onchange="handleGalleryUpload(event)" style="display: none;">
+    <div id="galleryPreview" class="file-preview"></div>
+</div>
+                    <div class="form-group">
+                        <label>Cover Photo</label>
+                        <div class="file-upload" onclick="document.getElementById('coverPhoto').click()">
+                            <i class="fas fa-upload"></i>
+                            <p>Click to upload cover photo</p>
+                            <small>Recommended: Landscape image, 1200x400px</small>
+                        </div>
+                        <input type="file" id="coverPhoto" accept="image/*" onchange="handleCoverUpload(event)" style="display: none;">
+                        <div id="coverPreview" class="file-preview"></div>
+                    </div>
+                 
+                    <div class="form-group">
+                        <label>YouTube Videos</label>
+                        <div id="youtubeVideosContainer"></div>
+                        <button type="button" class="btn btn-secondary add-more-btn" onclick="addYoutubeVideo()"><i class="fas fa-plus"></i> Add Video</button>
+                    </div>
+                </div>
+
+                <div class="form-step-content" data-step="4">
+                    <div class="form-group">
+                        <label>Family Members</label>
+                        <div id="familyMembersContainer"></div>
+                        <button type="button" class="btn btn-secondary add-more-btn" onclick="addFamilyMember()"><i class="fas fa-plus"></i> Add Family Member</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Life Events</label>
+                        <div id="lifeEventsContainer"></div>
+                        <button type="button" class="btn btn-secondary add-more-btn" onclick="addLifeEvent()"><i class="fas fa-plus"></i> Add Life Event</button>
+                    </div>
+                </div>
+
+                <div class="form-step-content" data-step="5">
+                    <h3>Review Your Memorial</h3>
+                    <div id="reviewSummary" style="background: var(--light); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;"></div>
+                    <h3>Payment</h3>
+                    <div class="pricing-grid">
+                        <div class="pricing-card selected">
+                            <h3>Complete Package</h3>
+                            <div class="pricing-price">₹1,999</div>
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check"></i> All Features</li>
+                                <li><i class="fas fa-check"></i> Unlimited Storage</li>
+                                <li><i class="fas fa-check"></i> Permanent Access</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h4>Payment Method</h4>
+                    <div class="payment-methods">
+                        <div class="payment-method" onclick="selectPayment('card')">
+                            <i class="fas fa-credit-card"></i>
+                            <p>Credit Card</p>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment('upi')">
+                            <i class="fas fa-mobile-alt"></i>
+                            <p>UPI</p>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment('netbanking')">
+                            <i class="fas fa-bank"></i>
+                            <p>Net Banking</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" id="prevBtn" class="btn btn-secondary" onclick="previousStep()" style="display: none;">Previous</button>
+                    <button type="button" id="nextBtn" class="btn btn-primary" onclick="nextStep()">Next</button>
+                    <button type="submit" id="submitBtn" class="btn btn-primary" style="display: none;">Publish & Pay</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('qrModal')">&times;</button>
+            <h2>Memorial QR Code</h2>
+            <div class="qr-container">
+                <div id="qrcode"></div>
+                <input type="text" id="memorialLink" readonly style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 2px solid var(--light); border-radius: 8px;">
+                <div class="qr-actions">
+                    <button class="btn btn-primary" onclick="downloadQR()"><i class="fas fa-download"></i> Download</button>
+                    <button class="btn btn-secondary" onclick="copyLink()"><i class="fas fa-copy"></i> Copy Link</button>
+                    <button class="btn btn-secondary" onclick="printQR()"><i class="fas fa-print"></i> Print</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>MemorialPlatform</h3>
+                <p>Honoring lives, preserving memories.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#" onclick="showSection('features')">Features</a></li>
+                    <li><a href="#" onclick="openModal('loginModal')">Login</a></li>
+                    <li><a href="#" onclick="openModal('signupModal')">Sign Up</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Email: support@memorialplatform.com</li>
+                    <li>Phone: +1 (555) 123-4567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 MemorialPlatform. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        let currentUser = null;
+        let currentMemorialId = null;
+        let currentStep = 1;
+        let selectedPricing = null;
+        let selectedPayment = null;
+        let uploadedPhotos = [];
+        let familyMemberCount = 0;
+        let lifeEventCount = 0;
+        let youtubeVideoCount = 0;
+        let qrCodeInstance = null;
+
+        const users = [
+            { id: 1, name: 'Demo User', email: 'demo@example.com', password: 'demo123', role: 'user' },
+            { id: 2, name: 'Admin User', email: 'admin@example.com', password: 'admin123', role: 'admin' },
+            { id: 3, name: 'User Two', email: 'user2@example.com', password: 'user2123', role: 'user' },
+            { id: 4, name: 'Admin Two', email: 'admin2@example.com', password: 'admin2123', role: 'admin' }
+        ];
+
+        const memorials = [
+            {
+                id: 1,
+                userId: 1,
+                firstName: 'John',
+                lastName: 'Doe',
+                birthDate: '1950-01-15',
+                deathDate: '2023-05-20',
+                profilePicture: 'https://i.pravatar.cc/200?img=1',
+                coverPicture: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=400&fit=crop',
+                biography: 'John was a loving father, dedicated teacher, and avid gardener. He touched many lives with his kindness and wisdom.',
+                about: 'Remembered for his infectious smile and passion for education. John inspired generations of students.',
+                achievements: 'Teacher of the Year 1995, Community Leader Award 2010',
+                profession: 'Educator / Gardener',
+                website: 'www.johndoe-memories.com',
+                youtubeVideos: [
+                    { title: 'John\'s Teaching Legacy', url: 'https://www.youtube.com/embed/dQw4w9WgXcQ', description: 'A tribute to John\'s career' }
+                ],
+                galleryPhotos: [
+                    {url: 'https://picsum.photos/400/300?random=101', description: 'Childhood photo in the garden'},
+                    {url: 'https://picsum.photos/400/300?random=102', description: 'Teaching his first class'},
+                    {url: 'https://picsum.photos/400/300?random=103', description: 'Family vacation 2015'}
+                ],
+                familyMembers: [
+                    { relationship: 'Spouse', name: 'Jane Doe', dates: '1952-2022' },
+                    { relationship: 'Child', name: 'Michael Doe', dates: '1975-Present' },
+                    { relationship: 'Child', name: 'Sarah Doe', dates: '1980-Present' }
+                ],
+                lifeEvents: [
+                    { title: 'Birth', date: '1950-01-15', description: 'Born in Smalltown, USA' },
+                    { title: 'Graduation', date: '1972-05-20', description: 'Graduated with Education degree' },
+                    { title: 'Marriage', date: '1974-06-15', description: 'Married Jane' },
+                    { title: 'Retirement', date: '2015-12-31', description: 'Retired after 40 years of teaching' }
+                ],
+                published: true,
+                qrGenerated: false,
+                hugCount: 45,
+                guestBookEntries: [
+                    { name: 'Michael Doe', email: 'michael@example.com', message: 'Dad, you were my hero.', date: '2023-05-22' },
+                    { name: 'Sarah Doe', email: 'sarah@example.com', message: 'Miss you every day, father.', date: '2023-05-23' }
+                ]
+            },
+            // Add similar modifications for other memorials with {url, description} for galleryPhotos
+            // For brevity, assuming similar structure for ids 2-8 with sample descriptions like 'Achievement moment', 'Travel memory', etc.
+            {
+                id: 2,
+                userId: 1,
+                firstName: 'Jane',
+                lastName: 'Smith',
+                birthDate: '1960-03-22',
+                deathDate: '2024-01-10',
+                profilePicture: 'https://i.pravatar.cc/200?img=2',
+                coverPicture: 'https://images.unsplash.com/photo-1472214103451-937d9f518707?w=1200&h=400&fit=crop',
+                biography: 'Jane was a passionate artist and loving mother. Her paintings brought joy to many.',
+                about: 'Known for her vibrant artwork and community involvement in local art scenes.',
+                achievements: 'Art Exhibition Winner 2005, Community Artist Award 2018',
+                profession: 'Artist / Painter',
+                website: 'www.janesmithart.com',
+                youtubeVideos: [
+                    { title: 'Jane\'s Art Journey', url: 'https://www.youtube.com/embed/abc123', description: 'Documentary on Jane\'s career' }
+                ],
+                galleryPhotos: [
+                    {url: 'https://picsum.photos/400/300?random=201', description: 'First art exhibition'},
+                    {url: 'https://picsum.photos/400/300?random=202', description: 'Painting workshop'},
+                    {url: 'https://picsum.photos/400/300?random=203', description: 'Family portrait session'}
+                ],
+                familyMembers: [
+                    { relationship: 'Spouse', name: 'Robert Smith', dates: '1958-Present' },
+                    { relationship: 'Child', name: 'Emily Smith', dates: '1985-Present' }
+                ],
+                lifeEvents: [
+                    { title: 'Art School Graduation', date: '1982-06-01', description: 'Graduated with honors' },
+                    { title: 'First Exhibition', date: '1990-04-15', description: 'Debut art show' }
+                ],
+                published: true,
+                qrGenerated: false,
+                hugCount: 32,
+                guestBookEntries: []
+            },
+            // ... (similar for id 3 to 8, with galleryPhotos as objects with url and description)
+            {
+                id: 8,
+                userId: 1,
+                firstName: 'Thomas',
+                lastName: 'Murphy',
+                birthDate: '1965-01-30',
+                deathDate: '2024-04-12',
+                profilePicture: 'https://i.pravatar.cc/200?img=17',
+                coverPicture: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=400&fit=crop',
+                biography: 'Colonel Thomas Murphy served his country with honor and distinction for 35 years. His leadership, courage, and dedication to his service members made him a true American hero.',
+                about: 'Thomas believed in service above self. He led with integrity and always put his people first. His military legacy and family values defined his remarkable life.',
+                achievements: 'Medal of Valor, Colonel Rank, 35 Years Military Service, Family Values Award',
+                profession: 'Military Officer / Colonel',
+                website: 'www.murphymemorial-veterans.org',
+                youtubeVideos: [
+                    { title: 'Colonel Thomas Murphy - A Life of Service', url: 'https://www.youtube.com/embed/1La4QzGeaaQ', description: 'Tribute to Colonel Murphy\'s 35 years of military service' }
+                ],
+                galleryPhotos: [
+                    {url: 'https://picsum.photos/400/300?random=801', description: 'Military graduation ceremony'},
+                    {url: 'https://picsum.photos/400/300?random=802', description: 'Deployment memories'},
+                    {url: 'https://picsum.photos/400/300?random=803', description: 'Retirement parade'}
+                ],
+                familyMembers: [
+                    { relationship: 'Spouse', name: 'Katherine Murphy', dates: '1967-Present' },
+                    { relationship: 'Child', name: 'Thomas Murphy Jr.', dates: '1990-Present' },
+                    { relationship: 'Child', name: 'Jennifer Murphy', dates: '1993-Present' },
+                    { relationship: 'Grandchild', name: 'Lucas Murphy', dates: '2015-Present' }
+                ],
+                lifeEvents: [
+                    { title: 'Enlisted in Military', date: '1983-06-15', description: 'Began military service' },
+                    { title: 'Commissioned as Officer', date: '1987-01-20', description: 'Became commissioned officer' },
+                    { title: 'First Combat Deployment', date: '1991-01-15', description: 'Served in Operation Desert Storm' },
+                    { title: 'Promoted to Colonel', date: '2005-09-10', description: 'Reached rank of Colonel' },
+                    { title: 'Received Medal of Valor', date: '2010-11-15', description: 'Honored for bravery in service' },
+                    { title: 'Retirement Ceremony', date: '2018-06-30', description: 'Honored retirement after 35 years of service' },
+                    { title: 'Established Veterans Foundation', date: '2019-09-01', description: 'Created foundation supporting veterans and families' }
+                ],
+
+                published: true,
+                qrGenerated: false,
+                hugCount: 89,
+                guestBookEntries: [
+                    { name: 'General James Peterson', email: 'james@example.com', message: 'Thomas was the finest officer I\'ve ever served with. A true leader.', date: '2024-04-14' },
+                    { name: 'Captain Maria Santos', email: 'maria@example.com', message: 'Colonel Murphy saved my life and shaped my military career.', date: '2024-04-15' },
+                    { name: 'Sergeant Robert Taylor', email: 'robert@example.com', message: 'He was more than a commanding officer—he was our father figure.', date: '2024-04-16' },
+                    { name: 'Dr. Patricia White', email: 'patricia@example.com', message: 'Thomas dedicated his life to serving others. An inspiration.', date: '2024-04-17' },
+                    { name: 'Lieutenant Colonel David Zhang', email: 'david@example.com', message: 'His leadership and integrity set an example for all of us.', date: '2024-04-18' },
+                    { name: 'Veteran Michael O\'Brien', email: 'michael@example.com', message: 'Thank you for your service and sacrifice, Colonel Murphy.', date: '2024-04-19' },
+                    { name: 'Sarah Johnson', email: 'sarah@example.com', message: 'A hero, a leader, and a gentleman. America lost a great man.', date: '2024-04-20' },
+                    { name: 'General Frances Mitchell', email: 'frances@example.com', message: 'Colonel Murphy\'s legacy will inspire military leaders for generations.', date: '2024-04-21' },
+                    { name: 'Captain Jennifer Torres', email: 'jennifer@example.com', message: 'Rest easy, Colonel. Your watch is over. We\'ll carry on your mission.', date: '2024-04-22' }
+                ]
+            }
+        ];
+
+        const features = [
+            { title: 'Beautiful Memorials', description: 'Create stunning, personalized tributes', icon: 'fa-heart' },
+            { title: 'Share Easily', description: 'Generate QR codes for instant sharing', icon: 'fa-qrcode' },
+            { title: 'Guest Book', description: 'Allow friends to leave messages', icon: 'fa-book' },
+            { title: 'Photo Gallery', description: 'Preserve precious memories', icon: 'fa-images' },
+            { title: 'Family Tree', description: 'Document family connections', icon: 'fa-users' },
+            { title: 'Timeline', description: 'Chronicle life\'s important moments', icon: 'fa-clock' }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFeatures();
+            checkAuth();
+        });
+
+        // Feature Loading
+        function loadFeatures() {
+            const featureGrid = document.getElementById('featureGrid');
+            featureGrid.innerHTML = features.map(f => `
+                <div class="feature-card">
+                    <i class="fas ${f.icon}"></i>
+                    <h3>${f.title}</h3>
+                    <p>${f.description}</p>
+                </div>
+            `).join('');
+        }
+
+        // Authentication
+        function checkAuth() {
+            // Session management using in-memory variable only
+            if (currentUser) {
+                updateNav();
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                currentUser = user;
+                updateNav();
+                closeModal('loginModal');
+                showSection('dashboard');
+            } else {
+                alert('Invalid credentials. Try demo@example.com / demo123');
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+
+            const newUser = {
+                id: users.length + 1,
+                name,
+                email,
+                password,
+                role: 'user'
+            };
+            users.push(newUser);
+            currentUser = newUser;
+            updateNav();
+            closeModal('signupModal');
+            showSection('dashboard');
+        }
+
+        function logout() {
+            currentUser = null;
+            updateNav();
+            showSection('home');
+        }
+
+        function updateNav() {
+            if (currentUser) {
+                document.getElementById('navLogin').classList.add('hidden');
+                document.getElementById('navSignup').classList.add('hidden');
+                document.getElementById('navLogout').classList.remove('hidden');
+                document.getElementById('navDashboard').classList.remove('hidden');
+                
+                if (currentUser.role === 'admin') {
+                    document.getElementById('navAdmin').classList.remove('hidden');
+                }
+            } else {
+                document.getElementById('navLogin').classList.remove('hidden');
+                document.getElementById('navSignup').classList.remove('hidden');
+                document.getElementById('navLogout').classList.add('hidden');
+                document.getElementById('navDashboard').classList.add('hidden');
+                document.getElementById('navAdmin').classList.add('hidden');
+            }
+        }
+
+        // Section Navigation
+        function showSection(section) {
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            document.getElementById('homeSection').style.display = 'none';
+            document.getElementById('dashboardSection').classList.remove('active');
+            document.getElementById('memorialViewSection').classList.remove('active');
+            document.getElementById('adminSection').classList.remove('active');
+
+            if (section === 'home' || section === 'features') {
+                document.getElementById('homeSection').style.display = 'block';
+            } else if (section === 'dashboard') {
+                if (!currentUser) {
+                    openModal('loginModal');
+                    return;
+                }
+                document.getElementById('dashboardSection').classList.add('active');
+                loadDashboard();
+            } else if (section === 'memorial') {
+                document.getElementById('memorialViewSection').classList.add('active');
+            } else if (section === 'admin') {
+                if (!currentUser || currentUser.role !== 'admin') {
+                    alert('⚠️ Admin access required\n\nPlease log in with an admin account to access the admin panel.\n\nDemo admin credentials:\n• admin@example.com / admin123\n• admin2@example.com / admin2123');
+                    return;
+                }
+                document.getElementById('adminSection').classList.add('active');
+                loadAdminPanel();
+            }
+        }
+
+        // Dashboard
+        function loadDashboard() {
+            const userMemorials = memorials.filter(m => m.userId === currentUser.id);
+            const grid = document.getElementById('memorialGrid');
+            
+            if (userMemorials.length === 0) {
+                grid.innerHTML = '<p>No memorials yet. Create your first memorial!</p>';
+                return;
+            }
+
+            grid.innerHTML = userMemorials.map(m => `
+                <div class="memorial-card">
+                    <div class="memorial-image">${m.coverPicture ? `<img src="${m.coverPicture}" alt="${m.firstName} ${m.lastName}">` : ''}</div>
+                    <div class="memorial-content">
+                        <h3>${m.firstName} ${m.lastName}</h3>
+                        <div class="memorial-dates">${formatDate(m.birthDate)} - ${formatDate(m.deathDate)}</div>
+                        <p style="color: var(--primary); font-weight: 600; margin: 0.5rem 0;">₹1,999</p>
+                        <div class="memorial-actions">
+                            <button class="btn btn-primary btn-small" onclick="viewMemorial(${m.id})"><i class="fas fa-eye"></i> View</button>
+                            <button class="btn btn-secondary btn-small" onclick="editMemorial(${m.id})"><i class="fas fa-edit"></i> Edit</button>
+
+                            <button class="btn btn-secondary btn-small ${canGenerateQR(currentUser) ? '' : 'btn-disabled-clickable'}" 
+                                onclick="${canGenerateQR(currentUser) ? `generateQR(${m.id})` : 'showQRPermissionError()'}" 
+                                title="${canGenerateQR(currentUser) ? 'Generate QR Code' : 'Only admins can generate QR codes'}">
+                                <i class="fas ${canGenerateQR(currentUser) ? 'fa-qrcode' : 'fa-lock'}"></i> QR
+                            </button>
+                            <button class="btn btn-secondary btn-small" onclick="deleteMemorial(${m.id})"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                        ${m.qrGenerated ? '<div style="margin-top: 0.5rem; color: var(--primary); font-size: 0.85rem;"><i class="fas fa-check-circle"></i> QR Generated</div>' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.getElementById('memorialsTab').classList.add('hidden');
+            document.getElementById('draftsTab').classList.add('hidden');
+            document.getElementById('settingsTab').classList.add('hidden');
+
+            if (tab === 'memorials') {
+                document.getElementById('memorialsTab').classList.remove('hidden');
+            } else if (tab === 'drafts') {
+                document.getElementById('draftsTab').classList.remove('hidden');
+            } else if (tab === 'settings') {
+                document.getElementById('settingsTab').classList.remove('hidden');
+                document.getElementById('settingsName').value = currentUser.name;
+                document.getElementById('settingsEmail').value = currentUser.email;
+            }
+        }
+
+        // Memorial Creation
+        function nextStep() {
+            // Validate current step before proceeding
+            if (!validateCurrentStep()) {
+                return;
+            }
+            
+            if (currentStep < 5) {
+                document.querySelector(`.form-step-content[data-step="${currentStep}"]`).classList.remove('active');
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('completed');
+                currentStep++;
+                document.querySelector(`.form-step-content[data-step="${currentStep}"]`).classList.add('active');
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+                updateFormButtons();
+                
+                if (currentStep === 5) {
+                    updateReviewSummary();
+                }
+            }
+        }
+
+        function validateCurrentStep() {
+            if (currentStep === 1) {
+                const firstName = document.getElementById('firstName').value.trim();
+                const lastName = document.getElementById('lastName').value.trim();
+                const birthDate = document.getElementById('birthDate').value;
+                const deathDate = document.getElementById('deathDate').value;
+                
+                if (!firstName) {
+                    alert('Please enter the first name.');
+                    return false;
+                }
+                if (!lastName) {
+                    alert('Please enter the last name.');
+                    return false;
+                }
+                if (!birthDate) {
+                    alert('Please enter the birth date.');
+                    return false;
+                }
+                if (!deathDate) {
+                    alert('Please enter the death date.');
+                    return false;
+                }
+                if (new Date(birthDate) >= new Date(deathDate)) {
+                    alert('Birth date must be before death date.');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                document.querySelector(`.form-step-content[data-step="${currentStep}"]`).classList.remove('active');
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+                currentStep--;
+                document.querySelector(`.form-step-content[data-step="${currentStep}"]`).classList.add('active');
+                updateFormButtons();
+            }
+        }
+
+        function updateFormButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+
+            prevBtn.style.display = currentStep > 1 ? 'block' : 'none';
+            nextBtn.style.display = currentStep < 5 ? 'block' : 'none';
+            submitBtn.style.display = currentStep === 5 ? 'block' : 'none';
+        }
+
+        function addFamilyMember() {
+            familyMemberCount++;
+            const container = document.getElementById('familyMembersContainer');
+            const div = document.createElement('div');
+            div.className = 'dynamic-field';
+            div.innerHTML = `
+                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">&times;</button>
+                <div class="form-group">
+                    <label>Relationship</label>
+                    <select class="family-relationship">
+                        <option value="Parent">Parent</option>
+                        <option value="Sibling">Sibling</option>
+                        <option value="Child">Child</option>
+                        <option value="Spouse">Spouse</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="family-name" placeholder="Family member name">
+                </div>
+                <div class="form-group">
+                    <label>Dates</label>
+                    <input type="text" class="family-dates" placeholder="e.g., 1970-Present">
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        function addLifeEvent() {
+            lifeEventCount++;
+            const container = document.getElementById('lifeEventsContainer');
+            const div = document.createElement('div');
+            div.className = 'dynamic-field';
+            div.innerHTML = `
+                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">&times;</button>
+                <div class="form-group">
+                    <label>Event Title</label>
+                    <input type="text" class="event-title" placeholder="Event name">
+                </div>
+                <div class="form-group">
+                    <label>Event Date</label>
+                    <input type="date" class="event-date">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="event-description" placeholder="Event details..."></textarea>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        function addYoutubeVideo() {
+            youtubeVideoCount++;
+            const container = document.getElementById('youtubeVideosContainer');
+            const div = document.createElement('div');
+            div.className = 'dynamic-field';
+            div.innerHTML = `
+                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">&times;</button>
+                <div class="form-group">
+                    <label>Video Title</label>
+                    <input type="text" class="youtube-title" placeholder="e.g., Memorial Service">
+                </div>
+                <div class="form-group">
+                    <label>YouTube URL</label>
+                    <input type="url" class="youtube-url" placeholder="https://www.youtube.com/watch?v=...">
+                    <small style="color: var(--gray); font-size: 0.85rem;">Paste the full YouTube video URL</small>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="youtube-description" placeholder="Brief description of the video..."></textarea>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        function handleProfileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const preview = document.getElementById('profilePreview');
+                preview.innerHTML = `
+                    <div class="preview-item">
+                        <img src="${URL.createObjectURL(file)}" alt="Profile">
+                        <button type="button" class="preview-remove" onclick="clearProfileUpload()">&times;</button>
+                    </div>
+                `;
+            }
+        }
+
+        function clearProfileUpload() {
+            document.getElementById('profilePhoto').value = '';
+            document.getElementById('profilePreview').innerHTML = '';
+        }
+
+        function handleCoverUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const preview = document.getElementById('coverPreview');
+                preview.innerHTML = `
+                    <div class="preview-item" style="width: 100%; max-width: 400px;">
+                        <img src="${URL.createObjectURL(file)}" alt="Cover" style="width: 100%; height: auto;">
+                        <button type="button" class="preview-remove" onclick="clearCoverUpload()">&times;</button>
+                    </div>
+                `;
+            }
+        }
+
+        function clearCoverUpload() {
+            document.getElementById('coverPhoto').value = '';
+            document.getElementById('coverPreview').innerHTML = '';
+        }
+
+        function handleGalleryUpload(event) {
+            const files = Array.from(event.target.files);
+            const preview = document.getElementById('galleryPreview');
+            
+            files.forEach(file => {
+                uploadedPhotos.push(file);
+                const div = document.createElement('div');
+                div.className = 'preview-item';
+                div.innerHTML = `
+                    <img src="${URL.createObjectURL(file)}" alt="Gallery">
+                    <textarea class="photo-description" placeholder="Describe this memory..."></textarea>
+                    <button type="button" class="preview-remove" onclick="removeGalleryItem(this)">&times;</button>
+                `;
+                preview.appendChild(div);
+            });
+        }
+
+        function removeGalleryItem(btn) {
+            btn.parentElement.remove();
+        }
+
+        function selectPricing(tier) {
+            selectedPricing = 'complete';
+            // Single pricing - always selected
+        }
+
+        function selectPayment(method) {
+            selectedPayment = method;
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            event.target.closest('.payment-method').classList.add('selected');
+        }
+
+        function updateReviewSummary() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const birthDate = document.getElementById('birthDate').value;
+            const deathDate = document.getElementById('deathDate').value;
+            const biography = document.getElementById('biography').value;
+            const profession = document.getElementById('profession').value;
+
+            const familyMembers = Array.from(document.querySelectorAll('#familyMembersContainer .dynamic-field')).length;
+            const lifeEvents = Array.from(document.querySelectorAll('#lifeEventsContainer .dynamic-field')).length;
+            const youtubeVideos = Array.from(document.querySelectorAll('#youtubeVideosContainer .dynamic-field')).length;
+
+            document.getElementById('reviewSummary').innerHTML = `
+                <h4>${firstName} ${lastName}</h4>
+                <p><strong>Birth:</strong> ${formatDate(birthDate)}</p>
+                <p><strong>Death:</strong> ${formatDate(deathDate)}</p>
+                <p><strong>Profession:</strong> ${profession || 'Not specified'}</p>
+                <p><strong>Biography:</strong> ${biography.substring(0, 100)}${biography.length > 100 ? '...' : ''}</p>
+                <p><strong>Family Members:</strong> ${familyMembers}</p>
+                <p><strong>Life Events:</strong> ${lifeEvents}</p>
+                <p><strong>YouTube Videos:</strong> ${youtubeVideos}</p>
+                <p><strong>Photos:</strong> ${uploadedPhotos.length}</p>
+                <p><strong>Plan:</strong> Complete Memorial Package - ₹1,999 (One-time)</p>
+            `;
+        }
+
+        function submitMemorial() {
+            // Final validation - auto-select complete package
+            selectedPricing = 'complete';
+            
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            
+            if (!firstName || !lastName) {
+                alert('Please complete all required fields.');
+                return;
+            }
+            
+            const newMemorial = {
+                id: memorials.length + 1,
+                userId: currentUser.id,
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                birthDate: document.getElementById('birthDate').value,
+                deathDate: document.getElementById('deathDate').value,
+                profilePicture: 'https://i.pravatar.cc/200?img=' + (memorials.length + 10),
+                coverPicture: 'https://images.unsplash.com/photo-150000000' + (memorials.length + 1) + '?w=1200&h=400&fit=crop',
+                biography: document.getElementById('biography').value,
+                about: document.getElementById('lifeSummary').value,
+                achievements: document.getElementById('achievements').value,
+                profession: document.getElementById('profession').value,
+                website: document.getElementById('website').value,
+                youtubeVideos: Array.from(document.querySelectorAll('#youtubeVideosContainer .dynamic-field')).map(field => ({
+                    title: field.querySelector('.youtube-title').value,
+                    url: convertYoutubeUrl(field.querySelector('.youtube-url').value),
+                    description: field.querySelector('.youtube-description').value
+                })).filter(v => v.url),
+                galleryPhotos: Array.from(document.querySelectorAll('#galleryPreview .preview-item')).map(item => ({
+                    url: 'https://picsum.photos/400/300?random=' + Math.floor(Math.random() * 1000),
+                    description: item.querySelector('.photo-description').value
+                })),
+                familyMembers: Array.from(document.querySelectorAll('#familyMembersContainer .dynamic-field')).map(field => ({
+                    relationship: field.querySelector('.family-relationship').value,
+                    name: field.querySelector('.family-name').value,
+                    dates: field.querySelector('.family-dates').value
+                })),
+                lifeEvents: Array.from(document.querySelectorAll('#lifeEventsContainer .dynamic-field')).map(field => ({
+                    title: field.querySelector('.event-title').value,
+                    date: field.querySelector('.event-date').value,
+                    description: field.querySelector('.event-description').value
+                })),
+
+                published: true,
+                qrGenerated: false,
+                hugCount: 0,
+                guestBookEntries: []
+            };
+
+            memorials.push(newMemorial);
+            closeModal('createMemorialModal');
+            resetMemorialForm();
+            
+            // Show success message and redirect
+            alert(`✅ Memorial Published Successfully!\n\nMemorial for ${newMemorial.firstName} ${newMemorial.lastName} has been created.\n\nPlan: Complete Memorial Package - ₹1,999\n\nYou can view, edit, or share it from your dashboard.`);
+            
+            loadDashboard();
+            showSection('dashboard');
+        }
+
+        function convertYoutubeUrl(url) {
+            if (!url) return '';
+            
+            // Extract video ID from various YouTube URL formats
+            let videoId = '';
+            
+            // Format: https://www.youtube.com/watch?v=VIDEO_ID
+            if (url.includes('youtube.com/watch?v=')) {
+                videoId = url.split('v=')[1];
+                const ampersandPosition = videoId.indexOf('&');
+                if (ampersandPosition !== -1) {
+                    videoId = videoId.substring(0, ampersandPosition);
+                }
+            }
+            // Format: https://youtu.be/VIDEO_ID
+            else if (url.includes('youtu.be/')) {
+                videoId = url.split('youtu.be/')[1];
+                const questionMarkPosition = videoId.indexOf('?');
+                if (questionMarkPosition !== -1) {
+                    videoId = videoId.substring(0, questionMarkPosition);
+                }
+            }
+            // Already in embed format
+            else if (url.includes('youtube.com/embed/')) {
+                return url;
+            }
+            
+            return videoId ? `https://www.youtube.com/embed/${videoId}` : url;
+        }
+
+        function resetMemorialForm() {
+            currentStep = 1;
+            document.getElementById('memorialForm').reset();
+            document.getElementById('profilePreview').innerHTML = '';
+            document.getElementById('coverPreview').innerHTML = '';
+            document.getElementById('galleryPreview').innerHTML = '';
+            document.getElementById('familyMembersContainer').innerHTML = '';
+            document.getElementById('lifeEventsContainer').innerHTML = '';
+            document.getElementById('youtubeVideosContainer').innerHTML = '';
+            uploadedPhotos = [];
+            familyMemberCount = 0;
+            lifeEventCount = 0;
+            youtubeVideoCount = 0;
+            
+            document.querySelectorAll('.form-step-content').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.step').forEach(s => {
+                s.classList.remove('active');
+                s.classList.remove('completed');
+            });
+            document.querySelector('.form-step-content[data-step="1"]').classList.add('active');
+            document.querySelector('.step[data-step="1"]').classList.add('active');
+            updateFormButtons();
+        }
+
+        // Memorial View
+        function viewMemorial(id) {
+            const memorial = memorials.find(m => m.id === id);
+            if (!memorial) return;
+
+            currentMemorialId = id;
+            showSection('memorial');
+
+            // Hero Section with cover picture
+            const heroElement = document.getElementById('memorialHero');
+            if (memorial.coverPicture) {
+                heroElement.style.backgroundImage = `url(${memorial.coverPicture})`;
+            }
+            heroElement.innerHTML = `
+                ${memorial.profilePicture ? `<img src="${memorial.profilePicture}" alt="${memorial.firstName} ${memorial.lastName}" class="memorial-profile-img">` : '<div class="memorial-profile-img"></div>'}
+                <h1>${memorial.firstName} ${memorial.lastName}</h1>
+                <div class="memorial-dates">${formatDate(memorial.birthDate)} - ${formatDate(memorial.deathDate)}</div>
+                <div class="hug-counter">
+                    <button class="btn btn-secondary" onclick="sendHug(${memorial.id})"><i class="fas fa-heart"></i></button>
+                    <span>${memorial.hugCount || 0} hugs</span>
+                </div>
+                <button class="btn btn-primary mt-2 ${canGenerateQR(currentUser) ? '' : 'btn-disabled-clickable'}" 
+                    onclick="${canGenerateQR(currentUser) ? `generateQR(${memorial.id})` : 'showQRPermissionError()'}" 
+                    title="${canGenerateQR(currentUser) ? 'Generate QR Code' : 'Only admins can generate QR codes'}">
+                    <i class="fas ${canGenerateQR(currentUser) ? 'fa-qrcode' : 'fa-lock'}"></i> ${canGenerateQR(currentUser) ? 'Generate QR Code' : 'Generate QR Code (Admin Only)'}
+                </button>
+            `;
+
+            // About Tab
+            document.getElementById('aboutTab').innerHTML = `
+                <h2>Bio</h2>
+                <p>${memorial.biography || 'No biography available.'}</p>
+                <h3 class="mt-3">Memory of</h3>
+                <p>${memorial.about || 'No additional information.'}</p>
+                <h3 class="mt-3">Professional Life</h3>
+                <p><strong>Profession:</strong> ${memorial.profession || 'Not specified'}</p>
+                <p><strong>Achievements:</strong> ${memorial.achievements || 'None listed'}</p>
+                ${memorial.website ? `<p><strong>Website:</strong> <a href="${memorial.website}" target="_blank">${memorial.website}</a></p>` : ''}
+            `;
+
+            // Family Tab
+            if (memorial.familyMembers && memorial.familyMembers.length > 0) {
+                document.getElementById('familyTab').innerHTML = `
+                    <h2>Family Tree</h2>
+                    <div class="family-tree">
+                        ${memorial.familyMembers.map(fm => `
+                            <div class="family-member">
+                                <i class="fas fa-user"></i>
+                                <div>
+                                    <strong>${fm.name}</strong>
+                                    <div style="color: var(--gray);">${fm.relationship} • ${fm.dates}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                document.getElementById('familyTab').innerHTML = '<p>No family information available.</p>';
+            }
+
+            // Timeline Tab
+            if (memorial.lifeEvents && memorial.lifeEvents.length > 0) {
+                document.getElementById('timelineTab').innerHTML = `
+                    <h2>Life Timeline</h2>
+                    <div class="timeline">
+                        ${memorial.lifeEvents.sort((a, b) => new Date(a.date) - new Date(b.date)).map(event => `
+                            <div class="timeline-event">
+                                <div class="timeline-date">${formatDate(event.date)}</div>
+                                <h3>${event.title}</h3>
+                                <p>${event.description}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                document.getElementById('timelineTab').innerHTML = '<p>No life events recorded.</p>';
+            }
+
+            // Stories Tab (combined Gallery and Videos)
+            let storiesHTML = '';
+            if (memorial.galleryPhotos && memorial.galleryPhotos.length > 0) {
+                storiesHTML += `
+                    <h2>Photo Memories</h2>
+                    <div class="gallery-grid">
+                        ${memorial.galleryPhotos.map(photo => `
+                            <div class="gallery-item">
+                                <img src="${photo.url || photo}" alt="Memorial photo" loading="lazy">
+                                ${photo.description ? `<p>${photo.description}</p>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                storiesHTML += '<p>No photo memories available.</p>';
+            }
+
+            storiesHTML += '<h2 class="mt-3">Memorial Videos</h2>';
+            if (memorial.youtubeVideos && memorial.youtubeVideos.length > 0) {
+                storiesHTML += `
+                    <div class="video-grid">
+                        ${memorial.youtubeVideos.map(video => `
+                            <div class="video-item">
+                                <div class="video-container">
+                                    <iframe src="${video.url}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+                                </div>
+                                <div class="video-info">
+                                    <h3>${video.title}</h3>
+                                    <p>${video.description}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                storiesHTML += '<p>No videos available.</p>';
+            }
+            document.getElementById('storiesTab').innerHTML = storiesHTML;
+
+            // Guest Book Tab
+            renderGuestBook(memorial);
+        }
+
+        function renderGuestBook(memorial) {
+            const entries = memorial.guestBookEntries || [];
+            document.getElementById('guestbookTab').innerHTML = `
+                <h2>Guest Book</h2>
+                <div style="background: var(--light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3>Leave a Message</h3>
+                    <form onsubmit="submitGuestBookEntry(event, ${memorial.id})">
+                        <div class="form-group">
+                            <label>Your Name *</label>
+                            <input type="text" id="guestName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Email *</label>
+                            <input type="email" id="guestEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Message *</label>
+                            <textarea id="guestMessage" required placeholder="Share your memories and condolences..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Message</button>
+                    </form>
+                </div>
+                <h3>${entries.length} Message${entries.length !== 1 ? 's' : ''}</h3>
+                ${entries.length > 0 ? entries.map(entry => `
+                    <div class="guest-book-entry">
+                        <div class="entry-header">
+                            <div class="entry-author">${entry.name}</div>
+                            <div class="entry-date">${formatDate(entry.date)}</div>
+                        </div>
+                        <p>${entry.message}</p>
+                    </div>
+                `).join('') : '<p>No messages yet. Be the first to leave a message!</p>'}
+            `;
+        }
+
+        function submitGuestBookEntry(event, memorialId) {
+            event.preventDefault();
+            const memorial = memorials.find(m => m.id === memorialId);
+            if (!memorial) return;
+
+            const entry = {
+                name: document.getElementById('guestName').value,
+                email: document.getElementById('guestEmail').value,
+                message: document.getElementById('guestMessage').value,
+                date: new Date().toISOString().split('T')[0]
+            };
+
+            if (!memorial.guestBookEntries) {
+                memorial.guestBookEntries = [];
+            }
+            memorial.guestBookEntries.push(entry);
+
+            document.getElementById('guestName').value = '';
+            document.getElementById('guestEmail').value = '';
+            document.getElementById('guestMessage').value = '';
+
+            renderGuestBook(memorial);
+            alert('Thank you for your message!');
+        }
+
+        function switchMemorialTab(tab) {
+            document.querySelectorAll('.memorial-tabs .tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.memorial-tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(tab + 'Tab').classList.add('active');
+        }
+
+        function sendHug(id) {
+            const memorial = memorials.find(m => m.id === id);
+            if (memorial) {
+                memorial.hugCount = (memorial.hugCount || 0) + 1;
+                viewMemorial(id);
+            }
+        }
+
+        // QR Code Generation
+        function generateQR(id) {
+            // Check permission first
+            if (!canGenerateQR(currentUser)) {
+                showQRPermissionError();
+                return;
+            }
+
+            const memorial = memorials.find(m => m.id === id);
+            if (!memorial) {
+                alert('Memorial not found.');
+                return;
+            }
+
+            const link = `https://memorial-platform.com/memorial/${id}`;
+            document.getElementById('memorialLink').value = link;
+
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+
+            try {
+                if (typeof QRCode !== 'undefined') {
+                    qrCodeInstance = new QRCode(qrContainer, {
+                        text: link,
+                        width: 256,
+                        height: 256,
+                        colorDark: '#000000',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                } else {
+                    // Fallback if QR library not loaded
+                    qrContainer.innerHTML = '<div style="width: 256px; height: 256px; background: linear-gradient(135deg, var(--light-pink), var(--primary)); display: flex; align-items: center; justify-content: center; border-radius: 8px; color: white; font-weight: 600; text-align: center; padding: 1rem;">QR Code<br/>for Memorial #' + id + '</div>';
+                }
+            } catch (error) {
+                console.error('QR Code generation error:', error);
+                qrContainer.innerHTML = '<div style="width: 256px; height: 256px; background: var(--light); display: flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--gray); text-align: center; padding: 1rem;">QR Code Preview</div>';
+            }
+
+            memorial.qrGenerated = true;
+            
+            // Add admin-only message to QR modal
+            const qrModalContainer = document.querySelector('#qrModal .qr-container');
+            const existingMessage = qrModalContainer.querySelector('.qr-admin-message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            const adminMessage = document.createElement('div');
+            adminMessage.className = 'qr-admin-message';
+            adminMessage.innerHTML = '<i class="fas fa-shield-alt"></i> <strong>Admin Access:</strong> You have permission to generate and share QR codes for all memorials.';
+            qrModalContainer.insertBefore(adminMessage, qrModalContainer.firstChild);
+            
+            openModal('qrModal');
+            
+            // Reload dashboard/admin panel to show updated QR status
+            if (document.getElementById('dashboardSection').classList.contains('active')) {
+                loadDashboard();
+            } else if (document.getElementById('adminSection').classList.contains('active')) {
+                loadAdminPanel();
+            }
+        }
+
+        function showQRPermissionError() {
+            alert('⚠️ Permission Denied\n\nOnly administrators can generate QR codes.\n\nPlease contact an admin if you need a QR code for this memorial.');
+        }
+
+        function downloadQR() {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                try {
+                    const link = document.createElement('a');
+                    const memorialId = currentMemorialId || 1;
+                    link.download = `memorial-${memorialId}-qr-code.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    alert('✅ QR code downloaded successfully!');
+                } catch (error) {
+                    console.error('Download error:', error);
+                    alert('⚠️ Unable to download. Please try right-clicking the QR code and selecting "Save Image As".');
+                }
+            } else {
+                alert('⚠️ No QR code available to download.');
+            }
+        }
+
+        function copyLink() {
+            const linkInput = document.getElementById('memorialLink');
+            try {
+                linkInput.select();
+                linkInput.setSelectionRange(0, 99999); // For mobile devices
+                
+                // Try modern clipboard API first
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(linkInput.value).then(() => {
+                        alert('✅ Link copied to clipboard!\n\n' + linkInput.value);
+                    }).catch(() => {
+                        // Fallback to execCommand
+                        document.execCommand('copy');
+                        alert('✅ Link copied to clipboard!\n\n' + linkInput.value);
+                    });
+                } else {
+                    // Fallback for older browsers
+                    document.execCommand('copy');
+                    alert('✅ Link copied to clipboard!\n\n' + linkInput.value);
+                }
+            } catch (error) {
+                console.error('Copy error:', error);
+                alert('⚠️ Unable to copy. Please manually copy the link:\n\n' + linkInput.value);
+            }
+        }
+
+        function printQR() {
+            window.print();
+        }
+
+        // Admin Panel
+        function loadAdminPanel() {
+            document.getElementById('totalMemorials').textContent = memorials.length;
+            document.getElementById('totalUsers').textContent = users.length;
+            
+            let totalGuestBooks = 0;
+            let totalQRs = 0;
+            memorials.forEach(m => {
+                totalGuestBooks += (m.guestBookEntries || []).length;
+                if (m.qrGenerated) totalQRs++;
+            });
+            
+            document.getElementById('totalGuestBooks').textContent = totalGuestBooks;
+            document.getElementById('totalQRs').textContent = totalQRs;
+
+            const grid = document.getElementById('adminMemorialGrid');
+            grid.innerHTML = memorials.map(m => `
+                <div class="memorial-card">
+                    <div class="memorial-image">${m.coverPicture ? `<img src="${m.coverPicture}" alt="${m.firstName} ${m.lastName}">` : ''}</div>
+                    <div class="memorial-content">
+                        <h3>${m.firstName} ${m.lastName}</h3>
+                        <div class="memorial-dates">${formatDate(m.birthDate)} - ${formatDate(m.deathDate)}</div>
+                        <p style="font-size: 0.85rem; color: var(--gray);">Owner: User #${m.userId} | ₹1,999</p>
+                        <div class="memorial-actions">
+                            <button class="btn btn-primary btn-small" onclick="viewMemorial(${m.id})"><i class="fas fa-eye"></i> View</button>
+                            <button class="btn btn-secondary btn-small" onclick="generateQR(${m.id})"><i class="fas fa-qrcode"></i> Generate QR</button>
+                            <button class="btn btn-secondary btn-small" onclick="deleteMemorial(${m.id})"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Utility Functions
+        function editMemorial(id) {
+            alert('Edit functionality would open the memorial form with pre-filled data.');
+        }
+
+        function shareMemorial(id) {
+            const memorial = memorials.find(m => m.id === id);
+            if (memorial) {
+                const link = `https://memorial-platform.com/memorial/${id}`;
+                alert(`Share this memorial:\n${link}`);
+            }
+        }
+
+        function deleteMemorial(id) {
+            if (confirm('Are you sure you want to delete this memorial?')) {
+                const index = memorials.findIndex(m => m.id === id);
+                if (index > -1) {
+                    memorials.splice(index, 1);
+                    if (document.getElementById('dashboardSection').classList.contains('active')) {
+                        loadDashboard();
+                    } else if (document.getElementById('adminSection').classList.contains('active')) {
+                        loadAdminPanel();
+                    }
+                }
+            }
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        function canGenerateQR(user) {
+            return user && user.role === 'admin';
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            if (modalId === 'createMemorialModal') {
+                resetMemorialForm();
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // FAQ Toggle
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const isActive = element.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-question').forEach(q => {
+                q.classList.remove('active');
+                q.nextElementSibling.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                element.classList.add('active');
+                answer.classList.add('active');
+            }
+        }
+function handleGalleryUpload(event) {
+    const files = Array.from(event.target.files);
+    const preview = document.getElementById('galleryPreview');
+
+    files.forEach(file => {
+        uploadedPhotos.push(file);
+
+        const div = document.createElement('div');
+        div.className = 'preview-item';
+        div.innerHTML = `
+            <img src="${URL.createObjectURL(file)}" alt="Gallery">
+            <div style="margin-top:0.5rem;">
+                <label style="font-size:0.85rem; display:block; margin-bottom:0.25rem;">Image Description</label>
+                <textarea class="photo-description" placeholder="Describe this memory..." style="width:100%; min-height:60px; resize:vertical;"></textarea>
+            </div>
+            <button type="button" class="preview-remove" onclick="removeGalleryItem(this)">&times;</button>
+        `;
+        preview.appendChild(div);
+    });
+}
+
+    </script>
+</body>
+</html>
+
